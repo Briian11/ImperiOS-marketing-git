@@ -6,7 +6,7 @@ Documento vivo: se amplía con cada reunión nueva.
 **Citas:** salen de la transcripción automática. Están limpiadas para que se lean bien, sin cambiar el sentido. Fathom mezcla a veces quién habla, así que cada frase se atribuye por contexto.
 
 > **Uso en redes.** Todo se publica anonimizado salvo que el cliente dé su OK por escrito.
-> Víctor (Magnus) ya aceptó grabar un vídeo de caso de éxito; aun así, sus frases se publican solo con su visto bueno.
+> **Magnus:** la marca se puede usar (OK confirmado) y sus frases también, pero **sin nombres de personas**. En público se dice «el CEO de Magnus» y «el director comercial de Magnus».
 > Se mantienen las reglas de `ADV/ImperiOS Ad/campaign/REELS_ORGANICO.md`: **sin marcas de portales ni de CRMs de la competencia** y **sin cifras ni testimonios sin verificar**.
 > Las cifras que dijo un cliente se cuentan como **situación** («te escriben decenas de personas al día»), nunca como dato de mercado.
 > **Fuera de cualquier contenido:** importes de honorarios, la forma de cobro de las operaciones y cualquier dato de facturación de los clientes.
@@ -64,7 +64,7 @@ Documento vivo: se amplía con cada reunión nueva.
 ## 3. Lo que dicen los que ya lo usan (Magnus)
 
 Es el material más valioso del documento: no es una promesa, es lo que dice alguien que lo usa a diario.
-**Uso:** primero en el guion del vídeo de caso de éxito (`ACTION ITEM` de M2). En redes, solo con su visto bueno.
+**Uso:** en el caso de éxito y en redes, con la marca Magnus y sin nombres (ver la nota del principio). Los nombres de la tabla son solo referencia interna.
 
 | Frase | Quién | Sirve para |
 |---|---|---|
@@ -139,7 +139,7 @@ No repiten los de la campaña v4 (`GANCHOS_v2.md`). Estos salen de lo que dijero
 15. «Tu propietario pregunta por qué no se vende. ¿Tienes datos o tienes una opinión?»
 16. «Tu equipo trabaja 13 horas al día y tu CRM cuesta 50 € al mes. Algo no cuadra.»
 17. «Le bajas el precio al piso a ojo. Y el propietario lo nota.»
-18. **«Tres horas a la semana en la oficina. Y más control que estando nueve horas al día.»** *(frase de cliente, con su OK)*
+18. **«Tres horas a la semana en la oficina. Y más control que estando nueve horas al día.»** *(el CEO de Magnus)*
 19. **«Tu coste por lead te miente.»**
 20. **«Tu coste por lead se ha triplicado en tres meses. ¿Te has enterado tú, o te lo ha contado la agencia?»** *(como situación, sin dar cifras del cliente)*
 21. **«Tienes 30 años de clientes en un cajón.»**
@@ -205,7 +205,7 @@ No repiten los de la campaña v4 (`GANCHOS_v2.md`). Estos salen de lo que dijero
 >
 > La IA se queda con lo repetitivo. La confianza sigue siendo tuya.
 
-### Post 4: «Tres horas a la semana» *(con el OK de Víctor)*
+### Post 4: «Tres horas a la semana» *(se puede citar a Magnus, sin el nombre del CEO)*
 > El CEO de una de las inmobiliarias que usan ImperiOS me dijo algo que no se me va de la cabeza:
 >
 > «Te podrías permitir el lujo de ir tres horas semanales a tu despacho y tener el control absoluto. Incluso mejor que cuando estás aquí nueve horas.»
@@ -271,5 +271,5 @@ Brian contó en M2 que dejó su trabajo en octubre para dedicarse del todo a Imp
 - **Producto (lo dijo Víctor):** «un pack que lanzo en dos semanas y luego vendo el mantenimiento». Lo que sirve a todas las inmobiliarias (entrada de leads de portales, chat, IA, *match*, marketing) va en la base. Lo hecho a medida de Magnus (prospectos, dirección, reporte diario) queda como opcional.
 - **B no necesita todo, necesita el filtro.** Hay un nicho claro: inmobiliarias que venden activos de fondos o pisos ocupados. Se puede ofrecer el filtro solo, como producto de entrada.
 - **A D lo frena el mes flojo, no el producto.** Para inmobiliarias con años de base de datos, la entrada puede ser reactivar esa base con el *match*. Así la inversión se justifica sacando operaciones de clientes que ya tienen.
-- **Cifras que se dijeron en las llamadas sin medir** («unas 40 horas al mes», «el 80 % contesta por WhatsApp», «un empleado cuesta 2.500 €», «ya lo usan cuatro inmobiliarias»). **No usarlas en contenido** hasta tener datos propios. Magnus puede dar las primeras cifras reales, con su OK.
+- **Cifras que se dijeron en las llamadas sin medir** («unas 40 horas al mes», «el 80 % contesta por WhatsApp», «un empleado cuesta 2.500 €», «ya lo usan cuatro inmobiliarias»). **No usarlas en contenido** hasta tener datos propios. Magnus puede dar las primeras cifras reales (pedírselas cifra a cifra).
 - **Límite que hay que contar con honestidad:** si el lead del portal no deja teléfono, no se le puede escribir por WhatsApp.

@@ -2,6 +2,7 @@
 
 **De dónde sale:** `docs/insights-clientes/insights-reuniones-clientes.md` (6 reuniones con clientes). Los números entre corchetes, como [D2], remiten al ranking de dolores de ese documento.
 **Continúa** lo ya producido: reels R2, R6, R9–R13 y carruseles «4 métricas» y «Niveles». Los reels nuevos empiezan en **R14** y los carruseles en **C3**.
+**Magnus:** la marca se puede usar (OK confirmado). **Sin nombres de personas**: en pantalla y en los textos se dice «el CEO de Magnus» y «el director comercial de Magnus». Víctor y Roberto aparecen aquí solo como referencia interna.
 **Reglas de siempre** (`REELS_ORGANICO.md`): sin marcas de portales ni de la competencia, sin cifras ni testimonios sin verificar, sin datos reales de clientes y capturas solo de la cuenta demo.
 
 ---
@@ -72,7 +73,7 @@ Stories: encuesta «De los leads de hoy, ¿cuántos tenían interés real?» y r
 |---|---|---|---|---|---|
 | Lun 14 | IG Reel | **R20** · Serie #3, avance del caso | F | «Un CEO me dijo: tres horas a la semana en la oficina y más control que estando nueve. El miércoles te lo cuenta él.» | Activa las notificaciones |
 | Mar 15 | IG + LinkedIn | **C7** · «El Frankenstein inmobiliario» | C | CRM, Excel, Gmail, Telegram, notas de voz… → un solo sitio | Comenta cuántas piezas tienes tú |
-| Mar 15 | LinkedIn | **L6** · «Tres horas a la semana» | L | Post 4 del documento de insights *(con el OK de Víctor)* | — |
+| Mar 15 | LinkedIn | **L6** · «Tres horas a la semana» | L | Post 4 del documento de insights *(«el CEO de Magnus», sin nombre)* | — |
 | **Mié 16** | IG, LinkedIn, YouTube | **Caso de éxito Magnus** | Pódcast | Versión de 60–90 s para redes y versión larga para YouTube y la web | Pide tu demo |
 | Jue 17 | LinkedIn | **L7** · «¿Cuánto factura tu oficina y cuánto tus comerciales?» | L | La idea de Roberto: si casi todo lo trae la oficina, los comerciales no salen rentables | Pregunta abierta |
 | Vie 18 | IG Reel | **R21** · Clip del caso #1 | Pódcast + P | Roberto: «Lo que realmente te da de comer es esto», sobre la pantalla de cada comercial | Comenta DEMO |
@@ -160,7 +161,7 @@ Una sesión de ~1 h, con luz de ventana y el móvil en vertical, sirve para toda
 
 ## 6. Pódcast del caso de éxito (Magnus): guion de preguntas
 
-Formato: Víctor (y Roberto, si se anima) con Brian, unos 30–40 min. Lo graba y lo edita la agencia de Magnus, que ya saca así sus clips. **Antes de grabar:** confirmar por escrito que se pueden usar su nombre, su marca y sus frases.
+Formato: Víctor (y Roberto, si se anima) con Brian, unos 30–40 min. Lo graba y lo edita la agencia de Magnus, que ya saca así sus clips. La marca Magnus se puede usar; **los nombres, no**. En los rótulos: «CEO de Magnus» y «Director comercial de Magnus». Avisarles para que en la conversación tampoco se llamen por su nombre, o cortarlo en edición.
 
 1. ¿Cómo trabajabais antes? ¿Qué herramientas usabais y qué se os escapaba?
 2. ¿Qué te hizo decir «esto no puede seguir así»?
@@ -196,9 +197,9 @@ Formato: Víctor (y Roberto, si se anima) con Brian, unos 30–40 min. Lo graba 
 
 ## 8. Antes de empezar
 
-- [ ] OK por escrito de **Víctor y Roberto** para usar nombre, marca y frases (post L6, pódcast y clips).
-- [ ] Permiso de la reunión C para el post «13 horas al día», o usar la alternativa.
-- [ ] Sesión de grabación de Brian (sección 5) **antes del 30 nov**, o el primer día de S1.
-- [ ] Fecha del pódcast con Magnus (semana S2).
+- [x] OK de la marca Magnus (sin nombres de personas).
+- [x] Permiso de la reunión C para el post «13 horas al día», o usar la alternativa.
+- [x] Sesión de grabación de Brian (sección 5) **antes del 30 nov**, o el primer día de S1.
+- [x] Fecha del pódcast con Magnus (semana S2).
 - [ ] Producir C3 y C4 y R15 (la animación) antes del lunes 30.
-- [ ] Decidir si se monta la automatización de «Comenta DEMO».
+- [x] Decidir si se monta la automatización de «Comenta DEMO».
