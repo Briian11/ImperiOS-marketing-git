@@ -66,6 +66,8 @@ Reglas: sin marcas de portales, chat genérico (no copia de WhatsApp), datos de 
 
 **Cambio (30/11/2026):** «las tres preguntas que harías tú» pasa a «las preguntas que le harías tú», porque cada agencia elige sus preguntas y no siempre son 3. Voz regenerada (toma 2, 222 créditos). En el chat: «Te hago unas preguntas rápidas» y etiquetas «PREGUNTA 1, 2, 3» sin «/3».
 
+**Arreglo del corte (30/11/2026):** los tiempos de Scribe iban desplazados (el silencio real entre «primero» e «Imperios» está en 13,30–13,60 s, no en 13,68), y el corte se comía el arranque de «Imperios». Ahora cada corte se hace en el punto más silencioso medido sobre el audio, el inicio de la palabra se corrige a su arranque real y los fundidos son más suaves. En el cierre, la pausa tras «primero» sube a 0,6 s: el panel sube y se funde mientras entra «Tu equipo descansa…», y el logo cae justo con «Imperios».
+
 **Producido (30/11/2026).** La voz es la del guion, con una diferencia: la pantalla final dice «Tu equipo descansa. Tus leads, *no esperan.*» y la voz cierra con «Imperios.». **Sin «Comenta DEMO»** (ni en la voz ni en pantalla ni en la portada) por petición de Brian, 30/11/2026: el audio se corta tras «Imperios.».
 - Voz: Cristina, eleven_v4, una toma generada en «ImperiOS's Workspace» (238 créditos), con tiempos de Scribe → `assets_in/vo/starter/reel-r15-dos-de-la-manana.*`.
   Se añaden pausas a la voz: 0,35 s tras «no», 1,6 s tras «tú» (el reloj corre hasta las 09:00) y 0,3 s tras «primero».

@@ -208,7 +208,7 @@ function render(t) {
   const ff = k(t, m0, m1 - .05, E.ioc);
   if (t > m0) mins = lerp(124, 540, ff);
   const small = Math.max(k(t, e0 - .1, e0 + .4, E.ioc) * (1 - k(t, m0 - .3, m0 + .1, E.ioc)), k(t, m2 + .1, m2 + .6, E.ioc));
-  const cOut = k(t, q0 - .3, q0, E.ic);
+  const cOut = k(t, q0 - .35, q0 + .15, E.ioc);
   const blink = t < e0 ? (Math.floor(t * 2) % 2 ? .25 : 1) : 1;
   $('#clkT').innerHTML = hhmm(mins);
   $('#clkT .col').style.opacity = blink;
@@ -267,8 +267,8 @@ function render(t) {
   }
 
   // ---------- PANEL DE LA MAÑANA ----------
-  const pv = t > m2 - .05 && t < q0 + .4, pIn = k(t, m2 + .2, m2 + .7, E.ob), pEnd = k(t, q0 - .3, q0 + .1, E.ic);
-  css($('#panel'), { display: pv ? 'block' : 'none', opacity: k(t, m2 + .2, m2 + .4) * (1 - pEnd), transform: `translateY(${(1 - pIn) * 120}px)`, filter: pEnd > 0 ? `blur(${pEnd * 10}px)` : 'none' });
+  const pv = t > m2 - .05 && t < q0 + .3, pIn = k(t, m2 + .2, m2 + .7, E.ob), pEnd = k(t, q0 - .35, q0 + .2, E.ioc);
+  css($('#panel'), { display: pv ? 'block' : 'none', opacity: k(t, m2 + .2, m2 + .4) * (1 - pEnd), transform: `translateY(${(1 - pIn) * 120 - pEnd * 90}px) scale(${1 - .06 * pEnd})`, filter: pEnd > 0 ? `blur(${pEnd * 12}px)` : 'none' });
   PR.forEach((_, i) => {
     const a = k(t, m2 + .45 + i * .15, m2 + .85 + i * .15, E.ob);
     const hot = i === 0 && t > m5;
@@ -280,9 +280,9 @@ function render(t) {
   css(cl.querySelector('.c1'), { opacity: k(t, m7 + .25, m7 + .4) });
   let cx = 1150, cy = 1500, cvz = 0;
   if (t > m3) { const a = k(t, m4, m7 - .1, E.ioc); cx = lerp(1150, 900, a); cy = lerp(1500, 720, a); cvz = k(t, m4, m4 + .2) * (1 - k(t, m7 + .6, m7 + .9)); }
-  cursorAt(cx, cy, press); css($('#cursor'), { opacity: cvz });
+  cursorAt(cx, cy, press); css($('#cursor'), { opacity: cvz * (1 - pEnd) });
 
-  css($('#topM'), { display: t > e0 - .1 && t < q0 ? 'flex' : 'none', opacity: k(t, e0, e0 + .4) * (1 - k(t, q0 - .3, q0)) });
+  css($('#topM'), { display: t > e0 - .1 && t < q0 + .2 ? 'flex' : 'none', opacity: k(t, e0, e0 + .4) * (1 - k(t, q0 - .35, q0 + .15, E.ioc)) });
 
   // ---------- SUBTÍTULOS ----------
   const SB = B.sub || [];

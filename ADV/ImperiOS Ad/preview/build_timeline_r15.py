@@ -31,8 +31,9 @@ def idx(word, start=0):
     raise KeyError(word)
 
 
-# pausas: tras «no.» (el asistente se enciende), tras «tú.» (fin del chat + reloj a las 9) y tras «primero.» (antes de la marca)
-PAUSES = {idx("no"): .35, idx("tú"): 1.6, idx("primero"): .3}
+# pausas: tras «no.» (el asistente se enciende), tras «tú.» (fin del chat + reloj a las 9) y tras «primero.» (cambio al cierre:
+# el texto final entra en la pausa y el logo cae justo con «Imperios»)
+PAUSES = {idx("no"): .35, idx("tú"): 1.6, idx("primero"): .6}
 
 # ---- VO con pausas (48 kHz mono) ----
 with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
@@ -47,24 +48,48 @@ if any(w[0].startswith("Comenta") for w in W):   # la toma 1 aún decía «Comen
     x = x[:end_cut]
     x[-int(.06 * SR):] *= np.linspace(1, 0, int(.06 * SR))
     W = W[:cw]
-segs, prev, fade = [], 0, int(.02 * SR)
+
+
+def db(t, win=.025):
+    """Nivel RMS (dBFS) de la VO original en una ventana centrada en t."""
+    a, b = max(0, int((t - win / 2) * SR)), min(len(x), int((t + win / 2) * SR))
+    return 20 * np.log10(np.sqrt(np.mean(x[a:b] ** 2)) + 1e-9) if b > a else -120
+
+
+# Los tiempos de Scribe pueden ir desplazados ~0,1–0,3 s respecto al audio real (p. ej. «primero.»→«Imperios.»): el corte NO se
+# hace en el punto medio de Scribe, sino en el punto más silencioso del hueco medido sobre el audio; y el inicio de la palabra
+# siguiente se corrige al arranque real (primer instante por encima de -40 dBFS), para que la imagen caiga con la voz.
+CUTS = {}
 for i in sorted(PAUSES):
-    cut = int((W[i][2] + W[i + 1][1]) / 2 * SR)   # punto medio del hueco entre palabras
+    lo, hi = max(W[i][1] + .1, W[i][2] - .35), W[i + 1][1] + .06
+    ts = np.arange(lo, hi, .005)
+    cut = float(ts[np.argmin([db(t) for t in ts])])
+    on = next((t for t in np.arange(cut, cut + .5, .005) if db(t, .01) > -40), W[i + 1][1])
+    W[i + 1][1] = float(on)
+    CUTS[i] = cut
+    print(f"corte tras «{W[i][0]}»: {cut:.3f} s ({db(cut):.0f} dB) · «{W[i + 1][0]}» arranca en {on:.3f} s")
+
+segs, prev = [], 0
+fo, fi = int(.04 * SR), int(.012 * SR)   # fundidos en silencio: salida 40 ms, entrada 12 ms
+for i in sorted(PAUSES):
+    cut = int(CUTS[i] * SR)
     seg = x[prev:cut].copy()
-    seg[-fade:] *= np.linspace(1, 0, fade)
+    seg[-fo:] *= np.linspace(1, 0, fo) ** 2
     if prev:
-        seg[:fade] *= np.linspace(0, 1, fade)
+        seg[:fi] *= np.linspace(0, 1, fi)
     segs += [seg, np.zeros(int(PAUSES[i] * SR), np.float32)]
     prev = cut
 last = x[prev:].copy()
-last[:fade] *= np.linspace(0, 1, fade)
+last[:fi] *= np.linspace(0, 1, fi)
+last[-int(.08 * SR):] *= np.linspace(1, 0, int(.08 * SR)) ** 2
 segs.append(last)
 wavfile.write(vo_out, SR, np.concatenate(segs))
-shift = 0.0
+shift, PAUSE_AT = 0.0, {}
 for i, w in enumerate(W):
     w[1] += shift
     w[2] += shift
     if i in PAUSES:
+        PAUSE_AT[i] = PRE + CUTS[i] + shift   # inicio de la pausa en la línea de tiempo final
         shift += PAUSES[i]
 
 
@@ -88,8 +113,8 @@ B = {"h": [S(0), S(alg), S(pre), S(piso)],
      "s": [S(tu2) - .05, S(asi), S(no)],
      "c": [S(le) - .15, S(mi), S(prg), E(prg), S(har), E(tu_)],
      "m": [E(tu_) + .95, S(A), S(nue), S(cua), S(ya), S(qui), S(lla), S(pri)],
-     "q": [S(imp) - .15, E(imp) + .3],   # q[1]: aparece la web bajo el logo
-     "logo": S(imp) - .05}
+     "q": [PAUSE_AT[pri] + .02, E(imp) + .3],   # q[0]: el texto del cierre entra en la pausa · q[1]: la web bajo el logo
+     "logo": S(imp) - .04}                      # el logo cae con el arranque real de «Imperios»
 B["wt"] = {"h": [round(S(i) - B["h"][1], 3) for i in range(alg, piso + 1)],
            "q": [0, .12, .24, .55, .67, .85, .97]}
 c = B["c"]
@@ -115,8 +140,8 @@ cues = [(0.0, "hit_soft_03", -12, 0, 0), (.15, "ticks_granular_calendar", -21, 0
         (m[1], "shimmer_glow", -14, 0, 600), (m[2] + .25, "whoosh_short_02", -13, 0, 300),
         *[(m[2] + .5 + j * .15, "pop_dock_0" + str(1 + j), -13, 0, 0) for j in range(3)],
         (m[7], "click_mech_dial_2", -9, 0, 0), (m[7] + .05, "hit_soft_01", -12, 0, 0),
-        (q[0] - .2, "whoosh_long_02", -14, 0, 300), (lg - .35, "riser_grid", -19, 0, 300), (lg + .05, "sub_drop", -11, 0, 0),
-        (lg + .05, "logo_sting", -9, 0, 0)]
+        (q[0] - .2, "whoosh_long_02", -14, 0, 300), (lg - .35, "riser_grid", -19, 0, 300), (lg + .02, "sub_drop", -11, 0, 0),
+        (lg + .02, "logo_sting", -9, 0, 0)]
 B["cues"] = [[round(x[0], 3), *x[1:]] for x in cues]
 # música: La menor a 96 BPM (noche); se abre al llegar las 9 y resuelve en Do add9
 B["music"] = {"bpm": 96,
