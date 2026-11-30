@@ -65,10 +65,16 @@ Reglas: sin marcas de portales, chat genérico (no copia de WhatsApp), datos de 
 
 **Portada:** fondo negro, «02:00» grande y el subtítulo «¿Quién le contesta?».
 
+**Producido (30/11/2026).** La voz es la del guion, con una diferencia: la pantalla final dice «Tu equipo descansa. Tus leads, *no esperan.*» y la voz cierra con «Imperios. Comenta demo.».
+- Voz: Cristina, eleven_v4, una toma generada en «ImperiOS's Workspace» (238 créditos), con tiempos de Scribe → `assets_in/vo/starter/reel-r15-dos-de-la-manana.*`.
+  Se añaden pausas a la voz: 0,35 s tras «no», 1,6 s tras «tú» (el reloj corre hasta las 09:00) y 0,3 s tras «primero».
+- Motor `preview/src/reel-r15.html`, tiempos `preview/build_timeline_r15.py`, render `preview/build_r15.sh`, portada `preview/src/portada-r15.html`.
+- Salida: `preview/out/reels/imperios-reel-r15-dos-de-la-manana_9x16.mp4` y `preview/out/portadas/portada-reel-r15-dos-de-la-manana.png`.
+
 ---
 
 ## Para aprobar
 - [ ] C3: textos y horas
 - [ ] C4: la frase de la diapositiva 6
-- [ ] R15: guion y voz
+- [x] R15: producido (pendiente de tu revisión)
 - [ ] Los textos para Instagram y LinkedIn

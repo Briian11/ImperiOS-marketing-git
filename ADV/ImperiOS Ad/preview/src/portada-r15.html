@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Portada Reel — R15 Las 2 de la mañana</title>
+<!-- Portada 1080×1920 del Reel R15: fondo oscuro con brillo nocturno, «02:00» enorme en amarillo, «¿Quién le contesta?»
+     y el aviso del portal sin respuesta. Dentro del recorte 3:4 (y 240–1680). -->
+<style>
+@font-face { font-family: "Manrope"; src: url("manrope-latin-variable.woff2") format("woff2"); font-weight: 200 800; }
+:root { --ink-950:#0A0A0A; --ink-900:#1C1C1C; --ink-800:#333; --ink-600:#727272; --ink-500:#B0B0B0; --y:#FFD500; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: "Manrope", sans-serif; -webkit-font-smoothing: antialiased; position: relative; background: var(--ink-950); color: #fff; }
+.abs { position: absolute; }
+.grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 40px 40px; }
+.glow { left: 540px; top: 760px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%; background: radial-gradient(circle, rgba(90,120,255,.16), rgba(90,120,255,0) 60%); }
+.top { left: 72px; right: 72px; top: 290px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 24px; letter-spacing: .16em; color: var(--ink-500); }
+.clk { left: 0; right: 0; top: 420px; text-align: center; font-weight: 800; font-size: 340px; letter-spacing: -.06em; line-height: 1; color: var(--y); text-shadow: 0 0 80px rgba(255,192,0,.25); }
+.lab { left: 0; right: 0; top: 790px; text-align: center; font-weight: 800; font-size: 32px; letter-spacing: .22em; color: var(--ink-500); }
+h1 { position: absolute; left: 60px; right: 60px; top: 900px; text-align: center; font-weight: 800; font-size: 118px; letter-spacing: -.045em; line-height: 1.02; }
+h1 em { font-style: italic; font-weight: 500; color: var(--y); }
+.nt { left: 72px; width: 936px; top: 1300px; height: 124px; border-radius: 26px; background: var(--ink-900); border: 1.5px solid var(--ink-800); display: flex; align-items: center; gap: 20px; padding: 0 26px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.nt .ic { width: 64px; height: 64px; border-radius: 16px; background: var(--ink-800); display: grid; place-items: center; flex: none; }
+.nt b { display: block; font-size: 21px; letter-spacing: .1em; color: var(--ink-500); }
+.nt span { font-weight: 700; font-size: 32px; }
+.nt small { margin-left: auto; text-align: right; font-weight: 800; font-size: 20px; color: var(--ink-600); }
+.nt small em { display: block; font-style: normal; color: #FF8A65; letter-spacing: .1em; font-size: 17px; margin-top: 4px; }
+.foot { position: absolute; left: 72px; right: 72px; top: 1590px; display: flex; justify-content: space-between; font-weight: 800; font-size: 26px; letter-spacing: .16em; }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="abs glow"></div>
+<div class="abs top"><img src="../../assets_in/brand-kit/assets/logo-imperios-navbar-blanco.svg" alt="ImperiOS" style="height:70px;display:block"><span>ASISTENTE 24/7</span></div>
+<div class="abs clk">02:00</div>
+<div class="abs lab">ALGUIEN PREGUNTA POR TU PISO</div>
+<h1>¿Quién le<br><em>contesta?</em></h1>
+<div class="abs nt"><span class="ic"><svg width="32" height="32" viewBox="0 0 30 30"><path d="M5 7h20v13H12l-6 5v-5H5z" fill="none" stroke="#FFD500" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
+  <div><b>PORTAL · NUEVO MENSAJE</b><span>Hola, ¿sigue disponible?</span></div><small>02:00<em>SIN RESPUESTA</em></small></div>
+<div class="foot"><span style="color:var(--ink-600)">IMPERIOS.APP</span><span style="color:var(--y)">COMENTA DEMO ↗</span></div>
+<script>
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = r))));
+</script>
+</body>
+</html>

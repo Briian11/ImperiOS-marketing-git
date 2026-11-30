@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel R15 — Las 2 de la mañana</title>
+<!-- Motor del Reel orgánico R15 (asistente 24/7), 1080×1920, en oscuro.
+     Gancho: reloj 02:00 + «Alguien pregunta por tu piso» + aviso del portal → el equipo duerme → el asistente se enciende →
+     chat: contesta al minuto y hace 3 preguntas (comprar · financiación · plazo) → el reloj corre hasta las 09:00 →
+     «Leads de anoche» ordenados por interés y clic en «Llamar» → cierre + Comenta DEMO.
+     Chat genérico (no copia de ninguna app), datos de ejemplo. Tiempos: timeline-r15.json (build_timeline_r15.py). -->
+<style>
+@font-face { font-family: "Manrope"; src: url("manrope-latin-variable.woff2") format("woff2"); font-weight: 200 800; }
+:root { --ink-950:#0A0A0A; --ink-900:#1C1C1C; --ink-850:#242424; --ink-800:#333; --ink-700:#4A4A4A; --ink-600:#727272; --ink-500:#B0B0B0;
+  --ink-200:#EBEBEB; --ink-50:#FAFAFA; --y:#FFD500; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: "Manrope", sans-serif; -webkit-font-smoothing: antialiased; position: relative; background: var(--ink-950); color: #fff; }
+.abs { position: absolute; }
+#grid { position: absolute; inset: -80px; background-image: linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 40px 40px; }
+.glow { left: 540px; top: 760px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%; }
+#gNight { background: radial-gradient(circle, rgba(90,120,255,.13), rgba(90,120,255,0) 60%); }
+#gDay { background: radial-gradient(circle, rgba(255,192,0,.16), rgba(255,192,0,0) 60%); }
+.lbl { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 24px; letter-spacing: .16em; white-space: nowrap; }
+.lbl i { width: 36px; height: 6px; border-radius: 3px; background: var(--y); }
+#topH { left: 72px; right: 72px; top: 280px; display: flex; justify-content: space-between; align-items: center; }
+#topH img { height: 52px; display: block; }
+#topH span { font-weight: 800; font-size: 22px; letter-spacing: .16em; color: var(--ink-500); }
+#topM { left: 72px; right: 72px; top: 286px; display: flex; justify-content: space-between; align-items: center; }
+#topM .r { font-weight: 800; font-size: 20px; letter-spacing: .16em; color: var(--ink-600); }
+/* reloj */
+#clk { left: 0; width: 1080px; top: 400px; height: 380px; text-align: center; transform-origin: 50% 50%; }
+#clkT { font-weight: 800; font-size: 300px; letter-spacing: -.06em; line-height: 1; color: var(--y); font-variant-numeric: tabular-nums; }
+#clkT .col { display: inline-block; transform: translateY(-.06em); }
+#clkL { margin-top: 18px; font-weight: 800; font-size: 30px; letter-spacing: .22em; color: var(--ink-500); }
+.k { position: absolute; left: 72px; right: 60px; font-weight: 800; letter-spacing: -.045em; line-height: 1.04; }
+.k .w { display: inline-block; }
+.k .it { font-style: italic; font-weight: 500; color: var(--y); }
+#kh { top: 820px; font-size: 96px; text-align: center; left: 40px; right: 40px; }
+/* aviso del portal */
+#nt { left: 72px; width: 936px; height: 120px; border-radius: 26px; background: var(--ink-900); border: 1.5px solid var(--ink-800);
+  display: flex; align-items: center; gap: 20px; padding: 0 26px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+#nt .ic { width: 62px; height: 62px; border-radius: 16px; background: var(--ink-800); display: grid; place-items: center; flex: none; }
+#nt b { display: block; font-size: 21px; letter-spacing: .1em; color: var(--ink-500); }
+#nt span { font-weight: 700; font-size: 31px; }
+#nt small { margin-left: auto; font-weight: 800; font-size: 20px; letter-spacing: .06em; color: var(--ink-600); text-align: right; white-space: nowrap; }
+#nt small em { display: block; font-style: normal; color: #FF8A65; letter-spacing: .1em; font-size: 17px; margin-top: 4px; }
+/* equipo */
+#team { left: 72px; width: 936px; top: 520px; border-radius: 34px; background: var(--ink-900); border: 1.5px solid var(--ink-800); padding: 28px 30px 16px; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+#team .ph { font-weight: 800; font-size: 21px; letter-spacing: .16em; color: var(--ink-500); margin-bottom: 14px; }
+.tm { position: relative; height: 104px; display: flex; align-items: center; gap: 20px; border-top: 1.5px solid var(--ink-800); }
+.tm .a { width: 64px; height: 64px; border-radius: 50%; background: var(--ink-700); display: grid; place-items: center; font-weight: 800; font-size: 21px; flex: none; }
+.tm .nm { font-weight: 800; font-size: 30px; }
+.tm .st { margin-left: auto; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: .12em; color: var(--ink-600); }
+.tm .st i { width: 12px; height: 12px; border-radius: 50%; background: var(--ink-600); }
+.zz { position: absolute; font-weight: 800; color: var(--ink-500); font-style: italic; }
+/* asistente */
+#ai { left: 140px; width: 800px; top: 640px; height: 210px; border-radius: 36px; background: var(--y); color: var(--ink-950); display: flex; align-items: center; gap: 30px; padding: 0 40px; box-shadow: 0 40px 120px rgba(255,192,0,.35); }
+#ai .ic { width: 120px; height: 120px; border-radius: 30px; background: var(--ink-950); color: var(--y); display: grid; place-items: center; font-weight: 800; font-size: 46px; letter-spacing: -.02em; flex: none; }
+#ai b { display: block; font-weight: 800; font-size: 46px; letter-spacing: -.03em; }
+#ai span { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-weight: 800; font-size: 22px; letter-spacing: .14em; }
+#ai span i { width: 14px; height: 14px; border-radius: 50%; background: var(--ink-950); }
+#ring { left: 140px; width: 800px; top: 640px; height: 210px; border-radius: 36px; border: 4px solid var(--y); }
+/* chat */
+#chat { left: 72px; width: 936px; top: 470px; height: 780px; border-radius: 34px; background: var(--ink-900); border: 1.5px solid var(--ink-800); overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+#chat .ph { position: absolute; left: 0; right: 0; top: 0; height: 104px; padding: 0 30px; display: flex; align-items: center; gap: 18px; background: var(--ink-850); border-bottom: 1.5px solid var(--ink-800); z-index: 3; }
+#chat .ph .a { width: 58px; height: 58px; border-radius: 50%; background: var(--ink-700); display: grid; place-items: center; font-weight: 800; font-size: 26px; }
+#chat .ph b { display: block; font-weight: 800; font-size: 28px; }
+#chat .ph small { font-weight: 800; font-size: 18px; letter-spacing: .14em; color: var(--ink-500); }
+#chat .ph .bot { margin-left: auto; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(255,213,0,.14); color: var(--y); font-weight: 800; font-size: 18px; letter-spacing: .12em; }
+#chat .ph .bot i { width: 10px; height: 10px; border-radius: 50%; background: var(--y); }
+#msgs { position: absolute; left: 28px; right: 28px; top: 128px; }
+.mg { position: absolute; max-width: 640px; padding: 18px 24px 14px; border-radius: 28px; font-weight: 700; font-size: 31px; line-height: 1.25; }
+.mg small { display: block; margin-top: 6px; font-weight: 800; font-size: 16px; letter-spacing: .1em; opacity: .6; text-align: right; }
+.mg.c { left: 0; background: var(--ink-800); border-bottom-left-radius: 8px; transform-origin: 0 100%; }
+.mg.s { right: 0; background: var(--y); color: var(--ink-950); border-bottom-right-radius: 8px; transform-origin: 100% 100%; }
+.mg.s .tg { display: inline-block; font-weight: 800; font-size: 15px; letter-spacing: .12em; background: var(--ink-950); color: var(--y); padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; }
+/* panel de la mañana */
+#panel { left: 72px; width: 936px; top: 520px; height: 660px; border-radius: 34px; background: var(--ink-50); color: var(--ink-950); padding: 32px 30px; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+#panel .ph { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: .16em; color: var(--ink-600); }
+#panel .ph i { width: 12px; height: 12px; border-radius: 50%; background: var(--y); }
+#panel .ph em { margin-left: auto; font-style: normal; color: var(--ink-500); font-size: 18px; }
+.pr { position: absolute; left: 30px; right: 30px; height: 172px; border-radius: 24px; background: #fff; border: 1.5px solid var(--ink-200); display: flex; align-items: center; gap: 20px; padding: 0 24px; }
+.pr .a { width: 66px; height: 66px; border-radius: 50%; background: var(--ink-200); display: grid; place-items: center; font-weight: 800; font-size: 22px; flex: none; }
+.pr.hot .a { background: var(--y); }
+.pr .nm { font-weight: 800; font-size: 29px; }
+.pr .nm span { font-weight: 700; color: var(--ink-600); }
+.pr .tg { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; max-width: 560px; }
+.pr .tg span { font-weight: 700; font-size: 18px; padding: 6px 10px; border-radius: 9px; background: var(--ink-200); white-space: nowrap; }
+.pr .rt { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; flex: none; }
+.pr .bd { font-weight: 800; font-size: 16px; letter-spacing: .14em; padding: 6px 12px; border-radius: 8px; background: var(--ink-200); color: var(--ink-600); }
+.pr.hot .bd { background: var(--ink-950); color: var(--y); }
+.pr .cl { height: 62px; padding: 0 26px; border-radius: 18px; background: var(--ink-950); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 25px; white-space: nowrap; }
+.pr .cl span { grid-area: 1 / 1; }
+#cursor { left: 0; top: 0; width: 60px; height: 60px; z-index: 30; filter: drop-shadow(0 10px 20px rgba(0,0,0,.5)); }
+/* subtítulos */
+#sub { left: 72px; right: 72px; top: 1310px; font-weight: 800; font-size: 56px; letter-spacing: -.03em; line-height: 1.1; }
+#sub .w { display: inline-block; }
+#sub .hl { font-style: italic; font-weight: 500; color: var(--y); }
+/* cierre */
+#kq { top: 470px; font-size: 92px; }
+#logo { left: 50%; top: 860px; width: 470px; margin-left: -235px; }
+#cta { left: 50%; top: 1080px; transform: translateX(-50%); }
+#cta div { height: 112px; padding: 0 56px; border-radius: 999px; background: var(--y); color: var(--ink-950); display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 40px; white-space: nowrap; }
+#web { left: 0; right: 0; top: 1230px; text-align: center; font-weight: 800; font-size: 26px; letter-spacing: .2em; color: var(--ink-500); }
+</style>
+</head>
+<body>
+<div id="grid"></div>
+<div class="abs glow" id="gNight"></div>
+<div class="abs glow" id="gDay"></div>
+
+<!-- GANCHO -->
+<div class="abs" id="topH"><img src="../../assets_in/brand-kit/assets/logo-imperios-navbar-blanco.svg" alt="ImperiOS"><span>CRM PARA INMOBILIARIAS</span></div>
+<div class="abs" id="topM"><span class="lbl"><i></i>ASISTENTE 24/7</span><span class="r">DATOS DE EJEMPLO</span></div>
+<div class="abs" id="clk"><div id="clkT"></div><div id="clkL">LAS 2 DE LA MAÑANA</div></div>
+<div class="k" id="kh"></div>
+<div class="abs" id="nt"><span class="ic"><svg width="32" height="32" viewBox="0 0 30 30"><path d="M5 7h20v13H12l-6 5v-5H5z" fill="none" stroke="#FFD500" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
+  <div><b>PORTAL · NUEVO MENSAJE</b><span>Hola, ¿sigue disponible?</span></div><small>02:00<em id="ntW">SIN RESPUESTA</em></small></div>
+
+<!-- EQUIPO -->
+<div class="abs" id="team"><div class="ph">TU EQUIPO</div><div id="tms"></div></div>
+
+<!-- ASISTENTE -->
+<div class="abs" id="ring"></div>
+<div class="abs" id="ai"><span class="ic">IA</span><div><b>Asistente ImperiOS</b><span><i></i>EN LÍNEA · 24/7</span></div></div>
+
+<!-- CHAT -->
+<div class="abs" id="chat"><div class="ph"><span class="a">?</span><div><b>Contacto nuevo</b><small>PORTAL · PISO 3 HAB.</small></div><span class="bot"><i></i>ASISTENTE IA</span></div><div id="msgs"></div></div>
+
+<!-- PANEL DE LA MAÑANA -->
+<div class="abs" id="panel"><div class="ph"><i></i>LEADS DE ANOCHE<em>ORDENADOS POR INTERÉS</em></div><div id="prs"></div></div>
+
+<div class="abs" id="sub"></div>
+
+<!-- CIERRE -->
+<div class="k" id="kq"></div>
+<img class="abs" id="logo" src="../../assets_in/brand-kit/assets/logo-imperios-navbar-blanco.svg" alt="ImperiOS">
+<div class="abs" id="cta"><div>Comenta DEMO <svg width="34" height="34" viewBox="0 0 34 34"><path d="M9 25L25 9M12 9h13v13" stroke="#0A0A0A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="abs" id="web">IMPERIOS.APP</div>
+
+<svg class="abs" id="cursor" viewBox="0 0 60 60"><path d="M10 6l36 22-16 3-8 15z" fill="#fff" stroke="#0A0A0A" stroke-width="3" stroke-linejoin="round"/></svg>
+
+<script>
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const E = {
+  oc: p => 1 - Math.pow(1 - p, 3), ic: p => p * p * p,
+  ioc: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  ob: p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); },
+  ob2: p => { const c1 = 2.4, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); },
+};
+const k = (t, t0, t1, e = E.oc) => e(clamp((t - t0) / (t1 - t0)));
+const css = (el, o) => { for (const key in o) el.style[key] = o[key]; };
+const show = (el, p, dy = 60, extra = '') => css(el, { opacity: p, transform: `translateY(${(1 - p) * dy}px) ${extra}`, filter: p < .98 ? `blur(${(1 - p) * 10}px)` : 'none' });
+const lerp = (a, b, p) => a + (b - a) * p;
+
+let B = { h: [.3, 1.8, 2.2, 3], e: [3.5, 4.1], s: [4.85, 5, 5.9], c: [6.8, 7.6, 8.7, 9, 9.6, 10.6], m: [11.5, 12.2, 12.5, 12.9, 13.9, 14.5, 14.7, 15.1],
+  q: [16.2, 17.4], logo: 16.3, end: 20.8, chat: [], wt: {}, sub: [] };
+window.setBeats = b => { B = Object.assign(B, b); };
+window.setVariant = () => {};
+
+function block(el, lines) {
+  el.innerHTML = ''; const out = [];
+  lines.forEach((ln, li) => {
+    ln.forEach(([txt, cls]) => { const s = document.createElement('span'); s.className = 'w' + (cls ? ' ' + cls : ''); s.textContent = txt; el.appendChild(s); out.push(s); el.appendChild(document.createTextNode(' ')); });
+    if (li < lines.length - 1) el.appendChild(document.createElement('br'));
+  });
+  return out;
+}
+const KH = block($('#kh'), [[['Alguien'], ['pregunta']], [['por'], ['tu'], ['piso.', 'it']]]);
+const KQ = block($('#kq'), [[['Tu'], ['equipo'], ['descansa.']], [['Tus'], ['leads,']], [['no', 'it'], ['esperan.', 'it']]]);
+function words(ws, t, t0, wt) { ws.forEach((w, j) => { const p = k(t - t0, wt[j] ?? j * .1, (wt[j] ?? j * .1) + .3); css(w, { opacity: p, transform: `translateY(${(1 - p) * 40}px)`, filter: p < 1 ? `blur(${(1 - p) * 9}px)` : 'none' }); }); }
+
+// equipo: tres personas desconectadas
+const TM = [['LA', 'Laura', 'Comercial'], ['MA', 'Marcos', 'Comercial'], ['OF', 'Oficina', 'Atención']];
+$('#tms').innerHTML = TM.map(([a, n, r], i) => `<div class="tm" id="tm${i}"><span class="a">${a}</span><div class="nm">${n} <span style="font-weight:600;color:var(--ink-600)">· ${r}</span></div><span class="st"><i></i>DESCONECTADO</span>${[0, 1, 2].map(z => `<span class="zz" id="z${i}_${z}">z</span>`).join('')}</div>`).join('');
+
+// chat: cliente (c) y asistente (s)
+const MS = [['c', 'Hola, ¿sigue disponible?', '02:00'],
+  ['s', '¡Hola! Sí, sigue disponible. Te hago 3 preguntas rápidas para ayudarte mejor.', '02:01'],
+  ['s', '¿Buscas para comprar o para alquilar?', '02:01', '1/3'],
+  ['c', 'Para comprar.', '02:02'],
+  ['s', '¿Tienes financiación?', '02:02', '2/3'],
+  ['c', 'Sí, hipoteca preaprobada.', '02:03'],
+  ['s', '¿Para cuándo lo necesitas?', '02:03', '3/3'],
+  ['c', 'En unos 3 meses.', '02:04']];
+$('#msgs').innerHTML = MS.map(([w, tx, h, tg], i) => `<div class="mg ${w}" id="mg${i}">${tg ? `<span class="tg">PREGUNTA ${tg}</span><br>` : ''}${tx}<small>${h}${w === 's' ? ' · ASISTENTE' : ''}</small></div>`).join('');
+let MH = null;   // alturas medidas tras cargar las fuentes
+
+// panel de la mañana
+const PR = [['MG', 'M. G.', 'Piso 3 hab. · 02:00', ['✓ Comprar', '✓ Hipoteca preaprobada', '✓ En 3 meses'], 'CALIENTE', 'Llamar', 1],
+  ['JR', 'J. R.', 'Ático · 23:40', ['Pidió info', 'No dice presupuesto'], 'TEMPLADO', 'Escribir', 0],
+  ['CP', 'C. P.', 'Estudio · 04:12', ['No contestó'], 'FRÍO', 'Más tarde', 0]];
+$('#prs').innerHTML = PR.map(([a, n, d, tg, bd, cl, hot], i) => `<div class="pr${hot ? ' hot' : ''}" id="pr${i}" style="top:${96 + i * 186}px"><span class="a">${a}</span><div><div class="nm">${n} <span>· ${d}</span></div><div class="tg">${tg.map(x => `<span>${x}</span>`).join('')}</div></div><div class="rt"><span class="bd">${bd}</span><div class="cl"${hot ? '' : ' style="background:var(--ink-200);color:var(--ink-600)"'}><span class="c0">${cl}</span>${hot ? '<span class="c1" style="opacity:0">Llamando…</span>' : ''}</div></div></div>`).join('');
+
+function cursorAt(x, y, press = 0) { css($('#cursor'), { transform: `translate(${x - 10}px, ${y - 6}px) scale(${1 - .15 * press})` }); }
+const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}<span class="col">:</span>${String(Math.floor(m % 60)).padStart(2, '0')}`;
+
+function render(t) {
+  const [h0, h1, h2, h3] = B.h, [e0, e1] = B.e, [s0, s1, s2] = B.s, [c0, c1, c2, c3, c4, c5] = B.c, [m0, m1, m2, m3, m4, m5, m6, m7] = B.m, [q0, q1] = B.q;
+  const CH = B.chat.length ? B.chat : [[c0, 0], [c1, 1], [c2, 1], [c2 + .5, 0], [c4, 1], [c4 + .5, 0], [c5, 1], [c5 + .5, 0]];
+  css($('#grid'), { transform: `translate(${(-t * 6) % 40}px, ${(-t * 9) % 40}px)` });
+  const day = k(t, m0 + .2, m1 + .2, E.ioc);
+  css($('#gNight'), { opacity: 1 - day }); css($('#gDay'), { opacity: day });
+
+  // ---------- RELOJ ----------
+  // estados: grande (gancho y avance a las 9) · pequeño arriba a la derecha (equipo, asistente, chat, panel)
+  let mins = 120;
+  CH.forEach(([tt, who], j) => { if (t > tt && who === 0 && j > 0) mins = 120 + Math.ceil(j / 2); });
+  if (t > c1) mins = Math.max(mins, 121);
+  const ff = k(t, m0, m1 - .05, E.ioc);
+  if (t > m0) mins = lerp(124, 540, ff);
+  const small = Math.max(k(t, e0 - .1, e0 + .4, E.ioc) * (1 - k(t, m0 - .3, m0 + .1, E.ioc)), k(t, m2 + .1, m2 + .6, E.ioc));
+  const cOut = k(t, q0 - .3, q0, E.ic);
+  const blink = t < e0 ? (Math.floor(t * 2) % 2 ? .25 : 1) : 1;
+  $('#clkT').innerHTML = hhmm(mins);
+  $('#clkT .col').style.opacity = blink;
+  const ffPulse = t > m1 - .05 ? Math.exp(-(t - m1 + .05) * 5) : 0;
+  css($('#clk'), { opacity: k(t, 0, .12) * (1 - cOut), transform: `translate(${330 * small}px, ${-200 * small}px) scale(${(1 - .68 * small) * (1 + .06 * ffPulse)})` });
+  $('#clkL').textContent = t > m0 ? 'A LAS 9:00, CUANDO LLEGAS' : 'LAS 2 DE LA MAÑANA';
+  css($('#clkL'), { opacity: (1 - small) * (t > m0 ? k(t, m1 - .2, m1 + .1) : 1) });
+  css($('#clkT'), { color: t > m0 && t < m1 ? '#fff' : 'var(--y)', textShadow: `0 0 ${60 * ffPulse}px rgba(255,213,0,${.6 * ffPulse})` });
+
+  // ---------- GANCHO ----------
+  const hOut = k(t, e0 - .3, e0 + .1, E.ic);
+  css($('#topH'), { display: t < e0 + .2 ? 'flex' : 'none', opacity: k(t, 0, .3) * (1 - hOut) });
+  css($('#kh'), { display: t < e0 + .2 ? 'block' : 'none', opacity: 1 - hOut, filter: hOut > 0 ? `blur(${hOut * 12}px)` : 'none' });
+  words(KH, t, h1, B.wt.h || []);
+  // aviso: aparece con «pregunta»; con el equipo baja y se pone «sin respuesta»; desaparece al encenderse el asistente
+  const np = k(t, h2 - .05, h2 + .35, E.ob), sh = t > h2 ? Math.sin((t - h2) * 60) * 7 * Math.exp(-(t - h2) * 8) : 0;
+  const nDown = k(t, e0, e0 + .5, E.ioc), nOut = k(t, s0 - .1, s0 + .3, E.ic);
+  css($('#nt'), { display: t > h2 - .1 && t < s0 + .4 ? 'flex' : 'none', top: lerp(1080, 1060, nDown) + 'px', opacity: k(t, h2 - .05, h2 + .1) * (1 - nOut),
+    transform: `translateY(${(1 - np) * -80 + nOut * 40}px) translateX(${sh}px)` });
+  css($('#ntW'), { opacity: k(t, e1, e1 + .3) * (t > e1 + .3 ? .6 + .4 * Math.sin((t - e1) * 7) : 1) });
+
+  // ---------- EQUIPO ----------
+  const tv = t > e0 - .1 && t < c0 + .3, tIn = k(t, e0, e0 + .5, E.ob), aiOn = k(t, s0, s0 + .4, E.ic), tOut = k(t, c0 - .2, c0 + .15, E.ic);
+  const lightsOff = k(t, e1, e1 + .6);
+  css($('#team'), { display: tv ? 'block' : 'none', opacity: k(t, e0, e0 + .2) * (1 - .7 * aiOn) * (1 - tOut), transform: `translateY(${(1 - tIn) * 120 + aiOn * 30}px) scale(${1 - .06 * aiOn})`,
+    filter: `brightness(${1 - .45 * lightsOff})${aiOn > 0 ? ` blur(${aiOn * 4}px)` : ''}` });
+  TM.forEach((_, i) => {
+    const ri = k(t, e0 + .15 + i * .1, e0 + .45 + i * .1, E.ob);
+    css($('#tm' + i), { opacity: k(t, e0 + .15 + i * .1, e0 + .3 + i * .1), transform: `translateX(${(1 - ri) * 60}px)` });
+    [0, 1, 2].forEach(z => {
+      const ph = ((t - e1 + z * .45 + i * .3) % 1.35 + 1.35) % 1.35 / 1.35, on = t > e1 - .2 ? 1 : 0;
+      css($(`#z${i}_${z}`), { left: (560 + z * 26) + 'px', top: (30 - ph * 70) + 'px', fontSize: (22 + z * 8) + 'px', opacity: on * Math.sin(ph * Math.PI) * .9 });
+    });
+  });
+
+  // ---------- ASISTENTE ----------
+  const av = t > s0 - .05 && t < c0 + .3, aIn = k(t, s0, s0 + .45, E.ob2), aOut = k(t, c0 - .2, c0 + .15, E.ic);
+  const pulse = t > s2 ? Math.exp(-(t - s2) * 3) : 0;
+  css($('#ai'), { display: av ? 'flex' : 'none', opacity: k(t, s0, s0 + .15) * (1 - aOut), transform: `scale(${(.6 + .4 * aIn) * (1 + .05 * pulse) * (1 - .15 * aOut)})` });
+  const rp = t > s2 ? clamp((t - s2) / .9) : 0;
+  css($('#ring'), { display: av && t > s2 ? 'block' : 'none', opacity: (1 - rp) * .9, transform: `scale(${1 + .25 * rp}, ${1 + .6 * rp})` });
+
+  // ---------- CHAT ----------
+  const cv = t > c0 - .1 && t < m0 + .5, cIn = k(t, c0, c0 + .45, E.ob), cOut2 = k(t, m0 - .15, m0 + .3, E.ic);
+  css($('#chat'), { display: cv ? 'block' : 'none', opacity: k(t, c0, c0 + .2) * (1 - cOut2), transform: `translateY(${(1 - cIn) * 120 - cOut2 * 80}px) scale(${1 - .08 * cOut2})`, filter: cOut2 > 0 ? `blur(${cOut2 * 12}px)` : 'none' });
+  if (cv) {
+    if (!MH) MH = MS.map((_, i) => $('#mg' + i).offsetHeight);
+    const GAP = 18, VIEW = 780 - 128 - 24;
+    let y = 0;
+    const pos = MS.map((_, i) => { const p = k(t, CH[i][0], CH[i][0] + .3, E.oc); const yy = y; y += (MH[i] + GAP) * p; return [yy, p]; });
+    const scroll = Math.max(0, y - VIEW);
+    MS.forEach((_, i) => {
+      const [yy] = pos[i], p = k(t, CH[i][0], CH[i][0] + .35, E.ob2);
+      css($('#mg' + i), { top: (yy - scroll) + 'px', opacity: k(t, CH[i][0], CH[i][0] + .12), transform: `scale(${.7 + .3 * p})` });
+    });
+  }
+
+  // ---------- PANEL DE LA MAÑANA ----------
+  const pv = t > m2 - .05 && t < q0 + .4, pIn = k(t, m2 + .2, m2 + .7, E.ob), pEnd = k(t, q0 - .3, q0 + .1, E.ic);
+  css($('#panel'), { display: pv ? 'block' : 'none', opacity: k(t, m2 + .2, m2 + .4) * (1 - pEnd), transform: `translateY(${(1 - pIn) * 120}px)`, filter: pEnd > 0 ? `blur(${pEnd * 10}px)` : 'none' });
+  PR.forEach((_, i) => {
+    const a = k(t, m2 + .45 + i * .15, m2 + .85 + i * .15, E.ob);
+    const hot = i === 0 && t > m5;
+    css($('#pr' + i), { opacity: k(t, m2 + .45 + i * .15, m2 + .6 + i * .15), transform: `translateX(${(1 - a) * 80}px)`, borderColor: hot ? 'var(--y)' : '', boxShadow: hot ? '0 0 0 4px rgba(255,213,0,.5)' : 'none' });
+  });
+  const press = Math.sin(k(t, m7 - .06, m7 + .14) * Math.PI), cl = $('#pr0 .cl');
+  css(cl, { transform: `scale(${1 - .06 * press})`, background: t > m7 + .2 ? 'var(--y)' : '', color: t > m7 + .2 ? 'var(--ink-950)' : '' });
+  css(cl.querySelector('.c0'), { opacity: 1 - k(t, m7 + .2, m7 + .3) });
+  css(cl.querySelector('.c1'), { opacity: k(t, m7 + .25, m7 + .4) });
+  let cx = 1150, cy = 1500, cvz = 0;
+  if (t > m3) { const a = k(t, m4, m7 - .1, E.ioc); cx = lerp(1150, 900, a); cy = lerp(1500, 720, a); cvz = k(t, m4, m4 + .2) * (1 - k(t, m7 + .6, m7 + .9)); }
+  cursorAt(cx, cy, press); css($('#cursor'), { opacity: cvz });
+
+  css($('#topM'), { display: t > e0 - .1 && t < q0 ? 'flex' : 'none', opacity: k(t, e0, e0 + .4) * (1 - k(t, q0 - .3, q0)) });
+
+  // ---------- SUBTÍTULOS ----------
+  const SB = B.sub || [];
+  let si = -1; SB.forEach((s, j) => { if (t >= s.s) si = j; });
+  const sEl = $('#sub');
+  if (si !== sEl._i) { sEl._i = si; sEl.innerHTML = ''; sEl._w = si >= 0 ? SB[si].w.map(([tx, , hl]) => { const s = document.createElement('span'); s.className = 'w' + (hl ? ' hl' : ''); s.textContent = tx; sEl.appendChild(s); sEl.appendChild(document.createTextNode(' ')); return s; }) : []; }
+  if (si >= 0) {
+    const s = SB[si], nx = SB[si + 1] ? SB[si + 1].s : 1e9, end = Math.min(s.e + .5, nx, q0 - .1);
+    css(sEl, { opacity: k(t, s.s, s.s + .12) * (1 - k(t, end - .12, end)) });
+    sEl._w.forEach((w, j) => { const p = k(t, s.w[j][1] - .06, s.w[j][1] + .14); css(w, { opacity: .28 + .72 * p, transform: `translateY(${(1 - p) * 10}px)` }); });
+  } else css(sEl, { opacity: 0 });
+
+  // ---------- CIERRE ----------
+  const qv = t > q0 - .1;
+  [$('#kq'), $('#logo'), $('#cta'), $('#web')].forEach(el => css(el, { display: qv ? '' : 'none' }));
+  words(KQ, t, q0, B.wt.q || []);
+  const lg = k(t, B.logo, B.logo + .5, E.ob);
+  css($('#logo'), { opacity: k(t, B.logo, B.logo + .2), transform: `scale(${.85 + .15 * lg})`, filter: lg < .98 ? `blur(${(1 - lg) * 10}px)` : 'none' });
+  const cb = k(t, q1 + .2, q1 + .55, E.ob2), pu = t > q1 + .9 ? 1 + .04 * Math.sin((t - q1 - .9) * 6) : 1;
+  css($('#cta'), { opacity: k(t, q1 + .2, q1 + .35), transform: `translateX(-50%) scale(${(.7 + .3 * cb) * pu})` });
+  show($('#web'), k(t, q1 + .5, q1 + .9), 20);
+}
+window.render = render;
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = r))));
+</script>
+</body>
+</html>
