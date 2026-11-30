@@ -3,6 +3,7 @@
 **De dónde sale:** `docs/insights-clientes/insights-reuniones-clientes.md` (6 reuniones con clientes). Los números entre corchetes, como [D2], remiten al ranking de dolores de ese documento.
 **Continúa** lo ya producido: reels R2, R6, R9–R13 y carruseles «4 métricas» y «Niveles». Los reels nuevos empiezan en **R14** y los carruseles en **C3**.
 **Magnus:** la marca se puede usar (OK confirmado). **Sin nombres de personas**: en pantalla y en los textos se dice «el CEO de Magnus» y «el director comercial de Magnus». Víctor y Roberto aparecen aquí solo como referencia interna.
+**Estilo (30/11/2026):** fondos lisos, **sin la cuadrícula de cuadraditos** en las piezas nuevas.
 **Reglas de siempre** (`REELS_ORGANICO.md`): sin marcas de portales ni de la competencia, sin cifras ni testimonios sin verificar, sin datos reales de clientes y capturas solo de la cuenta demo.
 
 ---

@@ -3,7 +3,7 @@
 Producido el 30/11/2026. Lo eligió Brian, con cierre de **pregunta abierta** (sin «Comenta DEMO»).
 Motor `preview/src/carrusel-preguntas.html#1…8` → `preview/out/carruseles/preguntas/preguntas-01…08.png` (1080×1350) y
 `imperios-carrusel-preguntas-linkedin.pdf`. Render: `node render_carrusel.js src/carrusel-preguntas.html 8 out/carruseles/preguntas preguntas imperios-carrusel-preguntas-linkedin.pdf`.
-Los datos son de ejemplo (y coherentes entre diapositivas: 47 consultas · 6 sin respuesta · 12 visitas · 3 ofertas · 11 operaciones calientes). Sin marcas de portales.
+**Fondo liso, sin cuadrícula** (petición de Brian, 30/11/2026). Los datos son de ejemplo (y coherentes entre diapositivas: 47 consultas · 6 sin respuesta · 12 visitas · 3 ofertas · 11 operaciones calientes). Sin marcas de portales.
 De dónde sale: dolores 3, 5 y 8 del documento de insights y el método del director comercial (sección 4).
 
 | # | Diapositiva | Panel de ejemplo | Línea de abajo |
