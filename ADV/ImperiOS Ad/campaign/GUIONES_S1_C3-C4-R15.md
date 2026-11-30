@@ -60,7 +60,17 @@ Reglas: sin marcas de portales, chat genérico (no copia de WhatsApp), datos de 
 | 17–20 s | «Tu equipo descansa. Tus leads, *no esperan.*» + logo + imperios.app | «Imperios.» |
 
 **Texto para Instagram:**
-> El que pregunta a las 2 de la mañana suele estar buscando de verdad. Y a las 9 ya habrá preguntado en otras tres inmobiliarias.
+> Las 2 de la mañana. Alguien ve tu piso y pregunta si sigue disponible.
+>
+> Tu equipo está durmiendo, y es lo normal. Pero esa persona no va a esperar a las 9 para seguir buscando.
+>
+> Con ImperiOS, el asistente le contesta al minuto por WhatsApp y le hace las preguntas que tú elijas: si compra o alquila, si tiene financiación, para cuándo lo necesita…
+>
+> Cuando llegas por la mañana, ya sabes quién va en serio y a quién llamar primero.
+>
+> ¿Cuántos mensajes te entran fuera de horario? 👇
+>
+> #inmobiliaria #agenteinmobiliario #crminmobiliario #inteligenciaartificial #inmobiliarias #automatizacion #realestate
 
 **Portada:** fondo negro, «02:00» grande y el subtítulo «¿Quién le contesta?».
 
