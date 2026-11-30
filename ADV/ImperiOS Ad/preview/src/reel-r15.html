@@ -5,7 +5,7 @@
 <title>Reel R15 — Las 2 de la mañana</title>
 <!-- Motor del Reel orgánico R15 (asistente 24/7), 1080×1920, en oscuro.
      Gancho: reloj 02:00 + «Alguien pregunta por tu piso» + aviso del portal → el equipo duerme → el asistente se enciende →
-     chat: contesta al minuto y hace 3 preguntas (comprar · financiación · plazo) → el reloj corre hasta las 09:00 →
+     chat: contesta al minuto y hace las preguntas de la agencia (de ejemplo: comprar · financiación · plazo) → el reloj corre hasta las 09:00 →
      «Leads de anoche» ordenados por interés y clic en «Llamar» → cierre con el logo (sin llamada a la acción).
      Chat genérico (no copia de ninguna app), datos de ejemplo. Tiempos: timeline-r15.json (build_timeline_r15.py). -->
 <style>
@@ -174,12 +174,12 @@ $('#tms').innerHTML = TM.map(([a, n, r], i) => `<div class="tm" id="tm${i}"><spa
 
 // chat: cliente (c) y asistente (s)
 const MS = [['c', 'Hola, ¿sigue disponible?', '02:00'],
-  ['s', '¡Hola! Sí, sigue disponible. Te hago 3 preguntas rápidas para ayudarte mejor.', '02:01'],
-  ['s', '¿Buscas para comprar o para alquilar?', '02:01', '1/3'],
+  ['s', '¡Hola! Sí, sigue disponible. Te hago unas preguntas rápidas para ayudarte mejor.', '02:01'],
+  ['s', '¿Buscas para comprar o para alquilar?', '02:01', '1'],
   ['c', 'Para comprar.', '02:02'],
-  ['s', '¿Tienes financiación?', '02:02', '2/3'],
+  ['s', '¿Tienes financiación?', '02:02', '2'],
   ['c', 'Sí, hipoteca preaprobada.', '02:03'],
-  ['s', '¿Para cuándo lo necesitas?', '02:03', '3/3'],
+  ['s', '¿Para cuándo lo necesitas?', '02:03', '3'],
   ['c', 'En unos 3 meses.', '02:04']];
 $('#msgs').innerHTML = MS.map(([w, tx, h, tg], i) => `<div class="mg ${w}" id="mg${i}">${tg ? `<span class="tg">PREGUNTA ${tg}</span><br>` : ''}${tx}<small>${h}${w === 's' ? ' · ASISTENTE' : ''}</small></div>`).join('');
 let MH = null;   // alturas medidas tras cargar las fuentes

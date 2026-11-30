@@ -15,7 +15,7 @@ Reglas: sin marcas de portales, chat genérico (no copia de WhatsApp), datos de 
 | 4 | **09:30** | Le mandas la ficha por email. · No lo abre. Los emails pasan y ahí se quedan. |
 | 5 | **12:00** | Le llamas. No lo coge. · Anoche también preguntó por otros pisos, en otras inmobiliarias. |
 | 6 | **17:00** | Lo apuntas para llamarle mañana. · En una nota que tendrás que volver a leer para acordarte. |
-| 7 | **Con ImperiOS** | **23:48** · Le llega un mensaje al minuto con 3 preguntas: ¿comprar o alquilar? ¿financiación? ¿para cuándo? · **09:00** · Tú ya sabes quién va en serio. Llamas primero a quien ha contestado. |
+| 7 | **Con ImperiOS** | **23:48** · Le llega un mensaje al minuto con las preguntas que tú elijas (por ejemplo: ¿comprar o alquilar? ¿financiación? ¿para cuándo?) · **09:00** · Tú ya sabes quién va en serio. Llamas primero a quien ha contestado. |
 | 8 | **Cierre** | ¿En qué paso pierdes tú los tuyos? · *Comenta el número.* |
 
 **Texto para Instagram:**
@@ -34,7 +34,7 @@ Reglas: sin marcas de portales, chat genérico (no copia de WhatsApp), datos de 
 | # | Título | Texto |
 |---|---|---|
 | 1 | **Portada** | IA en tu inmobiliaria: qué *sí* y qué no. |
-| 2 | ✅ **Sí: las preguntas de siempre** | Las 3 preguntas que tu equipo repite 30 veces al día: ¿financiación? ¿vender antes de comprar? ¿para cuándo? |
+| 2 | ✅ **Sí: las preguntas de siempre** | Las preguntas que tu equipo repite 30 veces al día, las que tú decidas. Por ejemplo: ¿financiación? ¿vender antes de comprar? ¿para cuándo? |
 | 3 | ✅ **Sí: el recordatorio** | 24 horas antes de la visita, con la fecha, la hora y el mapa. Sin que nadie tenga que acordarse. |
 | 4 | ✅ **Sí: preguntar después de la visita** | Una hora después: ¿qué te pareció? ¿quieres hacer una oferta? Y si no, ¿por qué? |
 | 5 | ✅ **Sí: avisar cuando hay match** | Entra un piso que encaja con lo que busca un cliente → le llega la propuesta. |
@@ -55,7 +55,7 @@ Reglas: sin marcas de portales, chat genérico (no copia de WhatsApp), datos de 
 |---|---|---|
 | 0–2 s | Reloj **02:00** a pantalla completa; un móvil se ilumina en la oscuridad | «Las dos de la mañana. Alguien pregunta por tu piso.» |
 | 2–5 s | Burbuja del cliente: «Hola, ¿sigue disponible?» · rótulo «Tu equipo: 💤» | «Tu equipo duerme.» |
-| 5–13 s | El asistente contesta **al minuto** y las 3 preguntas aparecen una a una; el cliente contesta cada una (comprar · sí, hipoteca preaprobada · en 3 meses) | «Tu asistente no. Le contesta al minuto y le hace las tres preguntas que harías tú.» |
+| 5–13 s | El asistente contesta **al minuto** y las preguntas aparecen una a una (de ejemplo: comprar · financiación · plazo); el cliente contesta cada una | «Tu asistente no. Le contesta al minuto y le hace las preguntas que le harías tú.» |
 | 13–19 s | Corte a **09:00**. El panel: el lead sube arriba con la etiqueta «Caliente» y un resumen de 3 líneas | «A las nueve, cuando llegas, ya sabes a quién llamar primero.» |
 | 17–20 s | «Tu equipo descansa. Tus leads, *no esperan.*» + logo + imperios.app | «Imperios.» |
 
@@ -63,6 +63,8 @@ Reglas: sin marcas de portales, chat genérico (no copia de WhatsApp), datos de 
 > El que pregunta a las 2 de la mañana suele estar buscando de verdad. Y a las 9 ya habrá preguntado en otras tres inmobiliarias.
 
 **Portada:** fondo negro, «02:00» grande y el subtítulo «¿Quién le contesta?».
+
+**Cambio (30/11/2026):** «las tres preguntas que harías tú» pasa a «las preguntas que le harías tú», porque cada agencia elige sus preguntas y no siempre son 3. Voz regenerada (toma 2, 222 créditos). En el chat: «Te hago unas preguntas rápidas» y etiquetas «PREGUNTA 1, 2, 3» sin «/3».
 
 **Producido (30/11/2026).** La voz es la del guion, con una diferencia: la pantalla final dice «Tu equipo descansa. Tus leads, *no esperan.*» y la voz cierra con «Imperios.». **Sin «Comenta DEMO»** (ni en la voz ni en pantalla ni en la portada) por petición de Brian, 30/11/2026: el audio se corta tras «Imperios.».
 - Voz: Cristina, eleven_v4, una toma generada en «ImperiOS's Workspace» (238 créditos), con tiempos de Scribe → `assets_in/vo/starter/reel-r15-dos-de-la-manana.*`.

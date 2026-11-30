@@ -45,7 +45,7 @@ Producción: **F** = Brian a cámara · **P** = pantalla real de la demo · **A*
 | Lun 30 | IG Reel | **R14** · Serie «Lo que me dijo un cliente» #1 | F | «El portal te manda un nombre, un móvil y un email. El resto del trabajo es tuyo.» | Síguenos para el #2 |
 | Mar 1 | IG + LinkedIn | **C3** · «El viaje de un lead que llega por un portal» | C | 6 pasos en los que se pierde; el último, la versión ImperiOS | ¿En qué paso pierdes tú los tuyos? |
 | Mar 1 | LinkedIn | **L1** · «Me da miedo que la gente se harte del bot» | L | Post 3 del documento de insights | Pregunta abierta |
-| Mié 2 | IG Reel | **R15** · «Las 2 de la mañana» | A | 02:00 llega un mensaje → la IA hace 3 preguntas → 09:00, el resumen ya filtrado | Sin CTA (cierre con el logo) |
+| Mié 2 | IG Reel | **R15** · «Las 2 de la mañana» | A | 02:00 llega un mensaje → la IA le hace las preguntas de la agencia → 09:00, el resumen ya filtrado | Sin CTA (cierre con el logo) |
 | Jue 3 | IG + LinkedIn | **C4** · «IA sí / IA no en una inmobiliaria» | C | Lo repetitivo para la IA; la confianza y la negociación para ti | Guárdalo |
 | Jue 3 | LinkedIn | **L2** · «Hecho por informáticos» | L | Post 6 del documento de insights | — |
 | Vie 4 | IG Reel | **R16** · «Tu cliente no ha leído tu email» | F | 10–12 s con humor: email frente a WhatsApp | Etiqueta a un compañero |

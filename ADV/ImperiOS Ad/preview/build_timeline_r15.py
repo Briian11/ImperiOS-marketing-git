@@ -41,11 +41,12 @@ with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
     _, x = wavfile.read(tmp.name)
 x = x.astype(np.float32)
 # sin llamada a la acción hablada: la voz acaba en «Imperios.» (se corta antes de «Comenta demo.»)
-cw = idx("Comenta")
-end_cut = int((W[cw - 1][2] + W[cw][1]) / 2 * SR)
-x = x[:end_cut]
-x[-int(.06 * SR):] *= np.linspace(1, 0, int(.06 * SR))
-W = W[:cw]
+if any(w[0].startswith("Comenta") for w in W):   # la toma 1 aún decía «Comenta demo.»; la toma 2 (30/11) ya acaba en «Imperios.»
+    cw = idx("Comenta")
+    end_cut = int((W[cw - 1][2] + W[cw][1]) / 2 * SR)
+    x = x[:end_cut]
+    x[-int(.06 * SR):] *= np.linspace(1, 0, int(.06 * SR))
+    W = W[:cw]
 segs, prev, fade = [], 0, int(.02 * SR)
 for i in sorted(PAUSES):
     cut = int((W[i][2] + W[i + 1][1]) / 2 * SR)   # punto medio del hueco entre palabras
@@ -78,14 +79,14 @@ def E(i):
 alg, pre, piso = idx("Alguien"), idx("pregunta"), idx("piso")
 tu1 = idx("Tu"); due = idx("duerme", tu1)
 tu2 = idx("Tu", due); asi = idx("asistente", tu2); no = idx("no", asi)
-le = idx("Le", no); mi = idx("minuto", le); tres = idx("tres", mi); prg = idx("preguntas", tres); har = idx("harías", prg); tu_ = idx("tú", har)
+le = idx("Le", no); mi = idx("minuto", le); prg = idx("preguntas", mi); har = idx("harías", prg); tu_ = idx("tú", har)
 A = idx("A", tu_); nue = idx("nueve", A); cua = idx("cuando", nue); ya = idx("ya", cua); qui = idx("quién", ya); lla = idx("llamar", qui); pri = idx("primero", lla)
 imp = idx("Imperios", pri)
 
 B = {"h": [S(0), S(alg), S(pre), S(piso)],
      "e": [S(tu1) - .12, S(due)],
      "s": [S(tu2) - .05, S(asi), S(no)],
-     "c": [S(le) - .15, S(mi), S(tres), S(prg), S(har), E(tu_)],
+     "c": [S(le) - .15, S(mi), S(prg), E(prg), S(har), E(tu_)],
      "m": [E(tu_) + .95, S(A), S(nue), S(cua), S(ya), S(qui), S(lla), S(pri)],
      "q": [S(imp) - .15, E(imp) + .3],   # q[1]: aparece la web bajo el logo
      "logo": S(imp) - .05}
@@ -93,10 +94,10 @@ B["wt"] = {"h": [round(S(i) - B["h"][1], 3) for i in range(alg, piso + 1)],
            "q": [0, .12, .24, .55, .67, .85, .97]}
 c = B["c"]
 # burbujas del chat: [tiempo, quién (0 cliente · 1 asistente)]; el cliente ya escribió a las 02:00
-t0, t1 = c[2] - .1, c[5] + .55            # 3 preguntas y 3 respuestas, repartidas hasta medio segundo después de «tú»
+t0, t1 = c[2] - .1, c[5] + .55            # 3 preguntas de ejemplo y sus respuestas, repartidas hasta medio segundo después de «tú»
 B["chat"] = [[c[0] + .05, 0], [c[1], 1]] + [[t0 + j * (t1 - t0) / 5, j % 2] for j in range(6)]
 B["chat"] = [[t, 1 - w if j >= 2 else w] for j, (t, w) in enumerate(B["chat"])]   # pregunta (asistente) → respuesta (cliente)
-SUBS = [(tu1, due, {"duerme."}), (tu2, no, {"no."}), (le, mi, {"minuto"}), (mi + 1, tu_, {"tres"}),
+SUBS = [(tu1, due, {"duerme."}), (tu2, no, {"no."}), (le, mi, {"minuto"}), (mi + 1, tu_, {"tú."}),
         (A, idx("llegas", A), {"nueve,"}), (ya, pri, {"primero."})]
 B["sub"] = [{"s": round(S(a) - .08, 3), "e": round(E(b), 3),
              "w": [[W[i][0], round(S(i), 3), 1 if W[i][0] in hl else 0] for i in range(a, b + 1)]}
