@@ -17,7 +17,7 @@ from scipy.io import wavfile
 
 SR = 48000
 PRE = 0.3
-TAIL = 2.4
+TAIL = 2.6
 
 w_path, audio, out, vo_out = sys.argv[1:5]
 W = [list(w) for w in json.load(open(w_path))]
@@ -40,6 +40,12 @@ with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
                     "-c:a", "pcm_f32le", tmp.name], check=True)
     _, x = wavfile.read(tmp.name)
 x = x.astype(np.float32)
+# sin llamada a la acción hablada: la voz acaba en «Imperios.» (se corta antes de «Comenta demo.»)
+cw = idx("Comenta")
+end_cut = int((W[cw - 1][2] + W[cw][1]) / 2 * SR)
+x = x[:end_cut]
+x[-int(.06 * SR):] *= np.linspace(1, 0, int(.06 * SR))
+W = W[:cw]
 segs, prev, fade = [], 0, int(.02 * SR)
 for i in sorted(PAUSES):
     cut = int((W[i][2] + W[i + 1][1]) / 2 * SR)   # punto medio del hueco entre palabras
@@ -74,14 +80,14 @@ tu1 = idx("Tu"); due = idx("duerme", tu1)
 tu2 = idx("Tu", due); asi = idx("asistente", tu2); no = idx("no", asi)
 le = idx("Le", no); mi = idx("minuto", le); tres = idx("tres", mi); prg = idx("preguntas", tres); har = idx("harías", prg); tu_ = idx("tú", har)
 A = idx("A", tu_); nue = idx("nueve", A); cua = idx("cuando", nue); ya = idx("ya", cua); qui = idx("quién", ya); lla = idx("llamar", qui); pri = idx("primero", lla)
-imp = idx("Imperios", pri); com = idx("Comenta", imp)
+imp = idx("Imperios", pri)
 
 B = {"h": [S(0), S(alg), S(pre), S(piso)],
      "e": [S(tu1) - .12, S(due)],
      "s": [S(tu2) - .05, S(asi), S(no)],
      "c": [S(le) - .15, S(mi), S(tres), S(prg), S(har), E(tu_)],
      "m": [E(tu_) + .95, S(A), S(nue), S(cua), S(ya), S(qui), S(lla), S(pri)],
-     "q": [S(imp) - .15, S(com)],
+     "q": [S(imp) - .15, E(imp) + .3],   # q[1]: aparece la web bajo el logo
      "logo": S(imp) - .05}
 B["wt"] = {"h": [round(S(i) - B["h"][1], 3) for i in range(alg, piso + 1)],
            "q": [0, .12, .24, .55, .67, .85, .97]}
@@ -109,7 +115,7 @@ cues = [(0.0, "hit_soft_03", -12, 0, 0), (.15, "ticks_granular_calendar", -21, 0
         *[(m[2] + .5 + j * .15, "pop_dock_0" + str(1 + j), -13, 0, 0) for j in range(3)],
         (m[7], "click_mech_dial_2", -9, 0, 0), (m[7] + .05, "hit_soft_01", -12, 0, 0),
         (q[0] - .2, "whoosh_long_02", -14, 0, 300), (lg - .35, "riser_grid", -19, 0, 300), (lg + .05, "sub_drop", -11, 0, 0),
-        (lg + .05, "logo_sting", -9, 0, 0), (q[1] + .3, "pop_dock_02", -9, 0, 0), (q[1] + .35, "shimmer_glow", -15, 0, 600)]
+        (lg + .05, "logo_sting", -9, 0, 0)]
 B["cues"] = [[round(x[0], 3), *x[1:]] for x in cues]
 # música: La menor a 96 BPM (noche); se abre al llegar las 9 y resuelve en Do add9
 B["music"] = {"bpm": 96,

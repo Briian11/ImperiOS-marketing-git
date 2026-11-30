@@ -1,6 +1,6 @@
 {
  "fps": 60,
- "duration": 20.79,
+ "duration": 19.95,
  "vo_offset": 0.3,
  "beats": {
   "h": [
@@ -38,7 +38,7 @@
   ],
   "q": [
    16.2,
-   17.43
+   17.65
   ],
   "logo": 16.3,
   "wt": {
@@ -483,20 +483,6 @@
     -9,
     0,
     0
-   ],
-   [
-    17.73,
-    "pop_dock_02",
-    -9,
-    0,
-    0
-   ],
-   [
-    17.78,
-    "shimmer_glow",
-    -15,
-    0,
-    600
    ]
   ],
   "music": {
@@ -599,7 +585,7 @@
   "s3": 0.3,
   "s5": 12.21,
   "s6": 16.200000000000003,
-  "end": 20.79
+  "end": 19.95
  },
  "note": "build_timeline_r15.py: VO ../assets_in/vo/starter/reel-r15-dos-de-la-manana.words.json con pausas {15: 0.35, 28: 1.6, 39: 0.3}; offset 0.3 s."
 }

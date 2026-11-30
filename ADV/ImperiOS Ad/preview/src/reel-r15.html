@@ -6,7 +6,7 @@
 <!-- Motor del Reel orgánico R15 (asistente 24/7), 1080×1920, en oscuro.
      Gancho: reloj 02:00 + «Alguien pregunta por tu piso» + aviso del portal → el equipo duerme → el asistente se enciende →
      chat: contesta al minuto y hace 3 preguntas (comprar · financiación · plazo) → el reloj corre hasta las 09:00 →
-     «Leads de anoche» ordenados por interés y clic en «Llamar» → cierre + Comenta DEMO.
+     «Leads de anoche» ordenados por interés y clic en «Llamar» → cierre con el logo (sin llamada a la acción).
      Chat genérico (no copia de ninguna app), datos de ejemplo. Tiempos: timeline-r15.json (build_timeline_r15.py). -->
 <style>
 @font-face { font-family: "Manrope"; src: url("manrope-latin-variable.woff2") format("woff2"); font-weight: 200 800; }
@@ -99,9 +99,7 @@ body { font-family: "Manrope", sans-serif; -webkit-font-smoothing: antialiased; 
 /* cierre */
 #kq { top: 470px; font-size: 92px; }
 #logo { left: 50%; top: 860px; width: 470px; margin-left: -235px; }
-#cta { left: 50%; top: 1080px; transform: translateX(-50%); }
-#cta div { height: 112px; padding: 0 56px; border-radius: 999px; background: var(--y); color: var(--ink-950); display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 40px; white-space: nowrap; }
-#web { left: 0; right: 0; top: 1230px; text-align: center; font-weight: 800; font-size: 26px; letter-spacing: .2em; color: var(--ink-500); }
+#web { left: 0; right: 0; top: 1110px; text-align: center; font-weight: 800; font-size: 26px; letter-spacing: .2em; color: var(--ink-500); }
 </style>
 </head>
 <body>
@@ -135,7 +133,6 @@ body { font-family: "Manrope", sans-serif; -webkit-font-smoothing: antialiased; 
 <!-- CIERRE -->
 <div class="k" id="kq"></div>
 <img class="abs" id="logo" src="../../assets_in/brand-kit/assets/logo-imperios-navbar-blanco.svg" alt="ImperiOS">
-<div class="abs" id="cta"><div>Comenta DEMO <svg width="34" height="34" viewBox="0 0 34 34"><path d="M9 25L25 9M12 9h13v13" stroke="#0A0A0A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div class="abs" id="web">IMPERIOS.APP</div>
 
 <svg class="abs" id="cursor" viewBox="0 0 60 60"><path d="M10 6l36 22-16 3-8 15z" fill="#fff" stroke="#0A0A0A" stroke-width="3" stroke-linejoin="round"/></svg>
@@ -300,13 +297,11 @@ function render(t) {
 
   // ---------- CIERRE ----------
   const qv = t > q0 - .1;
-  [$('#kq'), $('#logo'), $('#cta'), $('#web')].forEach(el => css(el, { display: qv ? '' : 'none' }));
+  [$('#kq'), $('#logo'), $('#web')].forEach(el => css(el, { display: qv ? '' : 'none' }));
   words(KQ, t, q0, B.wt.q || []);
   const lg = k(t, B.logo, B.logo + .5, E.ob);
   css($('#logo'), { opacity: k(t, B.logo, B.logo + .2), transform: `scale(${.85 + .15 * lg})`, filter: lg < .98 ? `blur(${(1 - lg) * 10}px)` : 'none' });
-  const cb = k(t, q1 + .2, q1 + .55, E.ob2), pu = t > q1 + .9 ? 1 + .04 * Math.sin((t - q1 - .9) * 6) : 1;
-  css($('#cta'), { opacity: k(t, q1 + .2, q1 + .35), transform: `translateX(-50%) scale(${(.7 + .3 * cb) * pu})` });
-  show($('#web'), k(t, q1 + .5, q1 + .9), 20);
+  show($('#web'), k(t, q1, q1 + .4), 20);
 }
 window.render = render;
 window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = r))));

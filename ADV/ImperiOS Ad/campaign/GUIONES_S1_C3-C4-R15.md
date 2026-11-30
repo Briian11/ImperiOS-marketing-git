@@ -57,15 +57,14 @@ Reglas: sin marcas de portales, chat genérico (no copia de WhatsApp), datos de 
 | 2–5 s | Burbuja del cliente: «Hola, ¿sigue disponible?» · rótulo «Tu equipo: 💤» | «Tu equipo duerme.» |
 | 5–13 s | El asistente contesta **al minuto** y las 3 preguntas aparecen una a una; el cliente contesta cada una (comprar · sí, hipoteca preaprobada · en 3 meses) | «Tu asistente no. Le contesta al minuto y le hace las tres preguntas que harías tú.» |
 | 13–19 s | Corte a **09:00**. El panel: el lead sube arriba con la etiqueta «Caliente» y un resumen de 3 líneas | «A las nueve, cuando llegas, ya sabes a quién llamar primero.» |
-| 19–22 s | Logo ImperiOS + «Comenta DEMO» | «ImperiOS. Comenta DEMO.» |
+| 17–20 s | «Tu equipo descansa. Tus leads, *no esperan.*» + logo + imperios.app | «Imperios.» |
 
 **Texto para Instagram:**
 > El que pregunta a las 2 de la mañana suele estar buscando de verdad. Y a las 9 ya habrá preguntado en otras tres inmobiliarias.
-> Comenta DEMO y te enseñamos cómo funciona 👇
 
 **Portada:** fondo negro, «02:00» grande y el subtítulo «¿Quién le contesta?».
 
-**Producido (30/11/2026).** La voz es la del guion, con una diferencia: la pantalla final dice «Tu equipo descansa. Tus leads, *no esperan.*» y la voz cierra con «Imperios. Comenta demo.».
+**Producido (30/11/2026).** La voz es la del guion, con una diferencia: la pantalla final dice «Tu equipo descansa. Tus leads, *no esperan.*» y la voz cierra con «Imperios.». **Sin «Comenta DEMO»** (ni en la voz ni en pantalla ni en la portada) por petición de Brian, 30/11/2026: el audio se corta tras «Imperios.».
 - Voz: Cristina, eleven_v4, una toma generada en «ImperiOS's Workspace» (238 créditos), con tiempos de Scribe → `assets_in/vo/starter/reel-r15-dos-de-la-manana.*`.
   Se añaden pausas a la voz: 0,35 s tras «no», 1,6 s tras «tú» (el reloj corre hasta las 09:00) y 0,3 s tras «primero».
 - Motor `preview/src/reel-r15.html`, tiempos `preview/build_timeline_r15.py`, render `preview/build_r15.sh`, portada `preview/src/portada-r15.html`.
