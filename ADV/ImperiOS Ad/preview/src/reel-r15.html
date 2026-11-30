@@ -165,7 +165,7 @@ function block(el, lines) {
   return out;
 }
 const KH = block($('#kh'), [[['Alguien'], ['pregunta']], [['por'], ['tu'], ['piso.', 'it']]]);
-const KQ = block($('#kq'), [[['Tu'], ['equipo'], ['descansa.']], [['Tus'], ['leads,']], [['no', 'it'], ['esperan.', 'it']]]);
+const KQ = block($('#kq'), [[['Tu'], ['equipo'], ['descansa.']], [['Tus'], ['leads,'], ['no', 'it'], ['esperan.', 'it']]]);
 function words(ws, t, t0, wt) { ws.forEach((w, j) => { const p = k(t - t0, wt[j] ?? j * .1, (wt[j] ?? j * .1) + .3); css(w, { opacity: p, transform: `translateY(${(1 - p) * 40}px)`, filter: p < 1 ? `blur(${(1 - p) * 9}px)` : 'none' }); }); }
 
 // equipo: tres personas desconectadas
